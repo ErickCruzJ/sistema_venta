@@ -6,5 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Cliente extends Model
 {
-    //
+    protected $fillable =[
+        'nombre',
+        'apellido',
+        'telefono',
+        'correo',
+        'direccion'
+    ];
+    public function ventas()
+    {
+        return $this->hasMany(Venta::class);
+    }
 }
