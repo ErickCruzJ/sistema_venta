@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Venta;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreVentaRequest;
+use App\Http\Requests\UpdateVentaRequest;
 
 class VentaController extends Controller
 {
@@ -12,7 +14,7 @@ class VentaController extends Controller
      */
     public function index()
     {
-        //
+        return response()->json(Venta::with('cliente')->get());
     }
 
     /**
@@ -26,9 +28,10 @@ class VentaController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreVentaRequest $request)
     {
-        //
+        $venta = Venta::create($request->validated());
+        return response()->json($venta,201);
     }
 
     /**
@@ -36,7 +39,7 @@ class VentaController extends Controller
      */
     public function show(Venta $venta)
     {
-        //
+        return response()->json($venta);
     }
 
     /**
@@ -50,9 +53,10 @@ class VentaController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Venta $venta)
+    public function update(UpdateVentaRequest $request, Venta $venta)
     {
-        //
+        $venta->update($request->validated());
+        return response()->json($venta);
     }
 
     /**
@@ -60,6 +64,9 @@ class VentaController extends Controller
      */
     public function destroy(Venta $venta)
     {
-        //
+        $producto->delete();
+        return response()->json([
+            'mensaje'=>'Venta eliminada correctamente'
+        ]);
     }
 }

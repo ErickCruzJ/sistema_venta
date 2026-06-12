@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Cliente;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreClienteRequest;
+use App\Http\Requests\UpdateClienteRequest;
 
 class ClienteController extends Controller
 {
@@ -12,7 +14,7 @@ class ClienteController extends Controller
      */
     public function index()
     {
-        //
+        return response()->json(Cliente::all());
     }
 
     /**
@@ -26,9 +28,10 @@ class ClienteController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreClienteRequest $request)
     {
-        //
+        $cliente = Cliente::create($request->validated());
+        return response()->json($cliente,201);
     }
 
     /**
@@ -36,7 +39,7 @@ class ClienteController extends Controller
      */
     public function show(Cliente $cliente)
     {
-        //
+        return response()->json($cliente);
     }
 
     /**
@@ -50,9 +53,10 @@ class ClienteController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Cliente $cliente)
+    public function update(UpdateClienteRequest $request, Cliente $cliente)
     {
-        //
+        $cliente->update($request->validated());
+        return response()->json($cliente);
     }
 
     /**
@@ -60,6 +64,9 @@ class ClienteController extends Controller
      */
     public function destroy(Cliente $cliente)
     {
-        //
+        $cliente->delete();
+        return response()->json([
+            'mensaje'=>'Cliente eliminado correctamenmte'
+        ]);
     }
 }

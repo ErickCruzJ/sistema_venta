@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Producto;
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreProductoRequest;
+use App\Http\Requests\UpdateProductoRequest;
 
 class ProductoController extends Controller
 {
@@ -12,7 +13,7 @@ class ProductoController extends Controller
      */
     public function index()
     {
-        //
+        return response()->json(Producto::all());
     }
 
     /**
@@ -26,9 +27,10 @@ class ProductoController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreProductoRequest $request)
     {
-        //
+        $producto = Producto::create($request->validated());
+        return response()->json($producto,201);
     }
 
     /**
@@ -36,7 +38,7 @@ class ProductoController extends Controller
      */
     public function show(Producto $producto)
     {
-        //
+        return response()->json($producto);
     }
 
     /**
@@ -50,9 +52,10 @@ class ProductoController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Producto $producto)
+    public function update(UpdateProductoRequest $request, Producto $producto)
     {
-        //
+        $producto->update($request->validated());
+        return response()->json($producto);
     }
 
     /**
@@ -60,6 +63,9 @@ class ProductoController extends Controller
      */
     public function destroy(Producto $producto)
     {
-        //
+        $producto->delete();
+        return response()->json([
+            'mensaje' => 'Producto eliminado correctamente'
+        ]);
     }
 }
